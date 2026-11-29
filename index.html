@@ -1,0 +1,37 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Portal Secundaria Los Olivos</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Los Olivos">
+<style>
+:root{--bg:#ffffff;--fg:#1f2937;--ac:#c62d32}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
+main{max-width:360px;width:100%}img{width:96px;height:96px;border-radius:22px;margin-bottom:20px}
+h1{font-size:22px;margin:0 0 6px}p{margin:0 0 22px;opacity:.85;font-size:15px}
+a.b{display:block;background:var(--ac);color:#ffffff;font-weight:700;text-decoration:none;padding:14px;border-radius:12px;font-size:16px}
+small{display:block;margin-top:18px;opacity:.7;line-height:1.5}#ios{display:none}
+</style></head><body><main>
+<img src="icons/icon-192.png" alt="">
+<h1>Secundaria Los Olivos</h1><p>Portal de notas, asistencia y fechas</p>
+<a class="b" id="fam" href="#">Soy familia</a>
+<a class="b" id="alu" href="#" style="margin-top:10px">Soy alumno/a</a>
+<small id="ins">Familias: ingresan con su mail y un código. Alumnos: con su cuenta @apdes.edu.ar.</small>
+<small id="ios">Para instalarla: tocá <b>Compartir</b> y luego <b>Agregar a pantalla de inicio</b>.</small>
+</main>
+<script src="config.js"></script>
+<script>
+const F=window.PORTAL_FAMILIAS,A=window.PORTAL_ALUMNOS;
+document.getElementById('fam').href=F;document.getElementById('alu').href=A;
+const rec=k=>{try{localStorage.setItem('lo_rol',k)}catch(_){}};
+document.getElementById('fam').onclick=()=>rec('f');document.getElementById('alu').onclick=()=>rec('a');
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+const st=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(/iphone|ipad/i.test(navigator.userAgent)&&!st)document.getElementById('ios').style.display='block';
+let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;const b=document.getElementById('ins');b.innerHTML='<a href="#" id="i" style="color:#c62d32;font-weight:700">Instalar la app</a> en este dispositivo.';document.getElementById('i').onclick=x=>{x.preventDefault();dp.prompt()}});
+// Ya instalada (o abierta como app): entra directo al portal.
+let r='';try{r=localStorage.getItem('lo_rol')||''}catch(_){}
+if((st||/[?&]app=1/.test(location.search))&&r)location.replace(r==='a'?A:F);
+</script></body></html>
